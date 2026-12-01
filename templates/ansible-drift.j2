@@ -46,6 +46,14 @@ fi
   echo "# TYPE ansible_drift_duration_overall_seconds gauge"
 } > "$prometheus_tmp_file"
 
+{% if drift_ansible_vault | bool %}
+# Test ansible-vault: report and exit early if secrets aren't accessible
+if ! ansible-vault encrypt_string test > /dev/null; then
+  echo "Please ensure secrets are accessible (or set drift_ansible_vault to false)." | mail -s "[ansible-drift] ansible-vault test failed" $receiver
+  exit 1
+fi
+{% endif %}
+
 # test every host individually
 # if there is drift send it via mail
 
