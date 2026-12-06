@@ -23,6 +23,6 @@ drift_excluded_tags: ""
 drift_prometheus_dir: "/var/lib/prometheus/node-exporter"
 drift_prometheus_file: "ansible_drift.prom"
 
-# test ansible-vault, i.e. are secrets accessible? 
+# test ansible-vault, i.e. are secrets accessible?
 # set to false if ansible-vault isn't in use.
 drift_ansible_vault: true
